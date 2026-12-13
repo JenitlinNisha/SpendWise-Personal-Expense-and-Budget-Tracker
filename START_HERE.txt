@@ -1,0 +1,17 @@
+SPENDWISE QUICK START
+
+1. Extract this ZIP.
+2. Open the SpendWise folder in VS Code.
+3. Open backend/.env.example, copy it as backend/.env and add your MongoDB URI + JWT secret.
+4. Terminal 1:
+   cd backend
+   npm install
+   npm run dev
+5. Terminal 2:
+   cd frontend
+   npm install
+   npm run dev
+6. Open http://localhost:5173 and register a new account.
+
+Keep both terminals running. Never upload backend/.env to GitHub.
+Read README.md for full setup, APIs and testing checklist.
