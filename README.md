@@ -162,17 +162,48 @@ Transaction filters: `type`, `category`, `from`, `to`, `search`.
 - Log out and verify protected pages require login.
 - Register a second account and confirm it cannot see the first account's records.
 
-## Code0 Development Activity Log
+## AI Development Experience – Code0
 
-Complete this section with your real Code0 usage. Do not claim activities you did not perform. For each activity, keep a screenshot and record the prompt, what Code0 suggested, what you checked manually, and the result.
+I used the Code0 VS Code extension during the development and debugging of SpendWise. It helped me inspect backend code, review API security, troubleshoot errors and verify application functionality. I independently reviewed the suggested changes and tested the important workflows.
 
-Suggested activities:
+### 1. Backend API Security Review
 
-1. Asked Code0 to review the Express/Mongoose project structure; independently checked imports, route mounting and server startup.
-2. Asked Code0 to help implement JWT registration/login; checked password hashing, token creation and invalid-login responses.
-3. Asked Code0 to review transaction CRUD APIs; tested create/list/update/delete and ownership checks using the app or an API client.
-4. Asked Code0 to help build reusable React transaction form/table components; checked form validation and that API errors display correctly.
-5. Asked Code0 to debug a real issue encountered during integration; recorded the error, fix and successful retest.
+- **Task:** Asked Code0 to review the transaction APIs, including CRUD operations, validation and user ownership.
+- **How Code0 Helped:** Inspected the expense controller and identified how queries were scoped to authenticated users. It also identified possible improvements such as pagination and stricter query validation.
+- **Independent Verification:** Tested creating, updating and deleting transactions, invalid inputs and attempts by one user to access another user's records.
+- **Final Outcome:** Confirmed that transaction ownership checks were working and identified additional improvements for future development.
+
+### 2. JWT Authentication Review and Restoration
+
+- **Task:** Used Code0 to review JWT authentication, password hashing and token security. I also requested restoration of the original authentication implementation after reviewing the additional changes.
+- **How Code0 Helped:** Assisted with reviewing the User model, authentication controller, routes and middleware, and restoring the original authentication code.
+- **Independent Verification:** Checked registration, login, password validation and authenticated API access.
+- **Final Outcome:** Retained the original authentication implementation without the additional token-versioning feature.
+
+### 3. MongoDB Atlas Connection Troubleshooting
+
+- **Task:** Faced a MongoDB Atlas connection error that prevented the backend from starting.
+- **How Code0 Helped:** Assisted in checking the database configuration, environment variable presence, DNS resolution and database connectivity. It identified the Atlas network access configuration as an issue to investigate.
+- **Independent Verification:** Re-tested the database connection and confirmed that the users, budgets and expenses collections were accessible.
+- **Final Outcome:** Restored successful MongoDB Atlas connectivity.
+
+### 4. Backend Server Debugging
+
+- **Task:** Faced a Nodemon error showing "app crashed - waiting for file changes before starting".
+- **How Code0 Helped:** Inspected the server processes and reproduced the startup error. It identified that another Node.js process was already using port 5000 (EADDRINUSE).
+- **Independent Verification:** Stopped the duplicate backend process, restarted the existing Nodemon workflow and checked the health endpoint.
+- **Final Outcome:** Restored backend startup with one server listening on port 5000.
+
+### 5. API Testing and Verification
+
+- **Task:** Asked Code0 to verify the existing authentication and transaction APIs after restoring the backend.
+- **How Code0 Helped:** Assisted in preparing and executing API tests for registration, login, authentication, transaction CRUD operations, validation and user ownership.
+- **Independent Verification:** Checked the actual HTTP response status codes and confirmed that unauthorized users could not update or delete another user's transactions.
+- **Final Outcome:** All 18 checks in the verification run passed, including authentication, transaction operations and ownership checks.
+
+### Conclusion
+
+Code0 supported my development workflow by helping me understand backend code, investigate errors, review security and test API functionality. I reviewed the suggested changes and verified the important application workflows before accepting the results.
 
 ## Application Screenshots
 
